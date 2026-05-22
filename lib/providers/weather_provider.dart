@@ -4,12 +4,6 @@ import '../core/services/weather_service.dart';
 import '../models/current_weather_model.dart';
 import '../models/forecast_model.dart';
 
-/// WeatherProvider manages all weather state for the app.
-///
-/// UI listens to this provider and rebuilds when notifyListeners() is called.
-///
-/// Flow:
-///   UI calls fetchWeather() → WeatherProvider → WeatherService → WeatherApi → API
 class WeatherProvider extends ChangeNotifier {
   // ---------------------------------------------------------------------------
   // DEPENDENCIES
@@ -25,19 +19,14 @@ class WeatherProvider extends ChangeNotifier {
   // UI reads these directly — no getters needed
   // ---------------------------------------------------------------------------
 
-  /// The current weather data. Null until first successful fetch.
   CurrentWeatherModel? currentWeather;
 
-  /// The 5-day forecast data. Null until first successful fetch.
   ForecastModel? forecast;
 
-  /// True while a network request is in progress.
   bool isLoading = false;
 
-  /// Holds an error message if something went wrong. Null when no error.
   String? errorMessage;
 
-  /// The last city that was successfully searched.
   String lastCity = '';
 
   // ---------------------------------------------------------------------------
