@@ -4,32 +4,22 @@ import '../core/services/weather_service.dart';
 import '../models/forecast_model.dart';
 import '../models/hourly_weather_model.dart';
 
-/// ForecastProvider manages all forecast state for the app.
 class ForecastProvider extends ChangeNotifier {
   final WeatherService _weatherService;
 
   ForecastProvider({WeatherService? weatherService})
     : _weatherService = weatherService ?? WeatherService();
 
-  // ---------------------------------------------------------------------------
-  // PUBLIC STATE VARIABLES
-  // ---------------------------------------------------------------------------
 
-  /// The full raw forecast model returned by the API.
   ForecastModel? forecastModel;
 
-  /// Today's 3-hour slots only — used for hourly scroll on HomeScreen.
   List<HourlyWeatherModel> hourlyList = [];
 
-  /// One entry per FUTURE day (today excluded) — used for ForecastScreen list.
-  /// Each entry is the MIDDAY slot (12:00) of that day for most accurate temp.
   List<HourlyWeatherModel> dailyList = [];
 
-  /// Real high/low per future day — key is date string e.g. "2026-05-23"
-  /// value is {high: 32.0, low: 21.0}
+
   Map<String, Map<String, double>> dailyHighLow = {};
 
-  /// True high and low calculated for today across all available 3-hour chunks
   double? todayHigh;
   double? todayLow;
 
@@ -123,9 +113,6 @@ class ForecastProvider extends ChangeNotifier {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // REFRESH
-  // ---------------------------------------------------------------------------
 
   Future<void> refreshForecast() async {
     if (lastCity.isEmpty) {
@@ -136,9 +123,6 @@ class ForecastProvider extends ChangeNotifier {
     await fetchForecast(lastCity);
   }
 
-  // ---------------------------------------------------------------------------
-  // CLEAR
-  // ---------------------------------------------------------------------------
 
   void clearForecast() {
     forecastModel = null;
@@ -152,10 +136,6 @@ class ForecastProvider extends ChangeNotifier {
     lastCity = '';
     notifyListeners();
   }
-
-  // ---------------------------------------------------------------------------
-  // HELPER
-  // ---------------------------------------------------------------------------
 
   /// Builds a date key like "2026-05-22" from a DateTime
   String _dateKey(DateTime date) {
