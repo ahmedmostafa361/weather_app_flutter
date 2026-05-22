@@ -85,7 +85,6 @@ class WeatherService {
   /// Fetches current weather AND forecast at the same time using [Future.wait].
   /// This is faster than calling them one after the other.
   ///
-  /// Returns a record with both results:
   ///   final (weather, forecast) = await _weatherService.fetchAll('Cairo');
   Future<(CurrentWeatherModel, ForecastModel)> fetchAll(String cityName) async {
     final cleanCity = cityName.trim();
