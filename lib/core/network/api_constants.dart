@@ -17,7 +17,7 @@ class ApiConstants {
   // ---------------------------------------------------------------------------
 
   /// Your OpenWeatherMap API key.
-  static const String apiKey = '0dcad9694a03b7a16b8db84310e48844';
+  static const String apiKey = '';
 
   // ---------------------------------------------------------------------------
   // Endpoints
